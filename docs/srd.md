@@ -112,7 +112,7 @@ A free mobile app. It finds farms within a radius of the user's location, or a c
 | Metric type | Metric | Target |
 |---|---|---|
 | **Core (Phase 1)** | Farms listed | **≥ 1,000** |
-| **Core (Phase 1)** | States covered | **All 50, with ≥ 20 farms each** |
+| **Core (Phase 1)** | States covered | All 50 states with farms; **46 of 50 with ≥ 20** (short: ND 12, AK 15, NV 15, WY 18). Result 2026-12-01: **6,157 farms** loaded |
 | **Core (Phase 1)** | Demo completeness | Search, map and list, filters, farm pages, "Did you visit?" and the raw milk notice all work live on Thursday |
 | **Core (Phase 2)** | Active users | Hundreds (⚠️ TBD — 待补充: exact number and deadline) |
 | **Core (Phase 2)** | Farm visits ("I visited" taps) | ⚠️ TBD — 待补充 (self-reported, so treat as a minimum) |

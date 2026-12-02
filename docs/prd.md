@@ -14,6 +14,7 @@
 | V0.1 | 2026-12-01 | NeighborFarm team | First draft: Phase 1 competition demo |
 | V0.2 | 2026-12-01 | NeighborFarm team | Added "Milk" filter; multiple filters require all foods; max radius 250 mi; result limit 150; restricted-state banner confirmed |
 | V0.3 | 2026-12-01 | NeighborFarm team | Raw milk farms also appear under the Milk filter |
+| V0.4 | 2026-12-01 | NeighborFarm team | Hand-entered GetRawMilk farms; approximate-location farms show "Call farm" instead of directions |
 
 ## 2. Background
 
@@ -207,6 +208,8 @@ S1 Map ⇄ S2 List (toggle; same results)
 - Food tags include **"Milk"** for farms whose milk isn't labeled raw. Raw milk farms show **"Raw Milk"** only; their hidden Milk tag is used for filtering, so the same product isn't listed twice.
 - If a raw milk or raw dairy tag is shown, add the line: "Raw milk laws vary by state — check local regulations."
 - **"Get directions"** opens the phone's default maps app with the farm's address.
+- **Approximate-location farms** (`location_approx = true`; no street address listed, pin = town center): show "📍 Approximate area — contact the farm for the pickup address" under the address, replace "Get directions" with **"View listing"** (opens the farm website, or the GetRawMilk listing if there is no website). Phone numbers are not stored for hand-entered farms because the repo is public, and draw the map pin as a hollow/faded marker.
+- **Hand-entered raw milk farms** show the credit line "Raw milk listing: GetRawMilk.com".
 - **"Did you visit?"** opens a menu:
 
 ```

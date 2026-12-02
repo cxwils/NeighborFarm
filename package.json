@@ -1,0 +1,28 @@
+{
+  "name": "neighborfarm",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "expo": "~58.1.0",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "~19.3.0",
+    "exceljs": "^4.4.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "farms:preview": "node --env-file=.env.server.local scripts/load-farms.mts",
+    "farms:upload": "node --env-file=.env.server.local scripts/load-farms.mts --upload",
+    "test:data": "node --test scripts/farm-data.test.mts"
+  },
+  "private": true
+}

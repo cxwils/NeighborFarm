@@ -66,3 +66,9 @@
 
 **Decided:** "Milk" is a filter chip; multiple filters require all foods (AND); restricted states get the softer info banner; max radius 250 mi; result limit 150.
 **Watch:** AND logic plus sparse rural data means more empty results. Test the demo location with 2–3 filters on.
+
+## 2026-12-01 — Data load
+
+**Loaded:** 6,157 farms (USDA 6,099 · OpenStreetMap 43 · GetRawMilk 15). All 50 states have farms; 46 of 50 have 20 or more (short: ND 12, AK 15, NV 15, WY 18). **Pitch line:** "6,157 farms, with 20+ in 46 of 50 states."
+**Changes:** OSM places that aren't farms (grocery stores, restaurants, farmers markets) are filtered out. Phone numbers were removed from the hand-entered CSV because the repo is public, so approximate-location farms link to their website or listing instead of "Call farm".
+**Demo check (LA):** Raw Milk filter → 1 farm at 20 mi, 2 at 70 mi, 4 at 120 mi. Other filters are thin in LA (Eggs: 1 farm within 70 mi).
