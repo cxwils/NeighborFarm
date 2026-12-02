@@ -72,3 +72,10 @@
 **Loaded:** 6,157 farms (USDA 6,099 · OpenStreetMap 43 · GetRawMilk 15). All 50 states have farms; 46 of 50 have 20 or more (short: ND 12, AK 15, NV 15, WY 18). **Pitch line:** "6,157 farms, with 20+ in 46 of 50 states."
 **Changes:** OSM places that aren't farms (grocery stores, restaurants, farmers markets) are filtered out. Phone numbers were removed from the hand-entered CSV because the repo is public, so approximate-location farms link to their website or listing instead of "Call farm".
 **Demo check (LA):** Raw Milk filter → 1 farm at 20 mi, 2 at 70 mi, 4 at 120 mi. Other filters are thin in LA (Eggs: 1 farm within 70 mi).
+
+## 2026-12-02 — Demo polish (honest pre-demo review)
+
+**Verdict before changes:** not demo-ready. It had never been run on a phone (now tested by the user and working), the raw milk notice couldn't fire because the law table was empty, most farm cards said "Food info not listed", and it had no branding.
+**Done:** a 50-state raw milk law table from FTCLDF + RealMilk (stricter reading when they disagree; "pet food only" = banned for people → 9 banned states incl. NV, FL); farm types on every card, pin and page; food emoji; a mini map on farm pages; a brand header and app icon.
+**Deferred:** Google photos and reviews (billing and server setup is too risky before Thursday). The Expo patch updates and the splash-screen package are blocked by a react / react-dom peer conflict, so the project was left on its last working versions.
+**Verify before demo:** the CA and NV rows in raw_milk_laws.

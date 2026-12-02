@@ -32,6 +32,7 @@ interface Farm {
   description: string | null; phone: string | null; website: string | null; hours_text: string | null;
   source: Source; source_id: string; source_url: string | null;
   location_approx: boolean; last_checked: string | null; priority: number;
+  farm_type: 'csa' | 'on_farm_market' | 'farm_shop' | 'raw_milk_farm' | null;
 }
 
 const cellText = (v: unknown): string => {
@@ -71,6 +72,7 @@ function loadManual(): Farm[] {
       source: fromGetRawMilk ? 'getrawmilk' : 'manual', source_id: slug(`${r.name}-${r.city}-${state}`),
       source_url: r.source_url || (fromGetRawMilk ? 'https://www.getrawmilk.com' : null),
       location_approx: /^y(es)?$|^true$/i.test(r.location_approx ?? ''), last_checked: TODAY, priority: 3,
+      farm_type: products.has('raw_milk') || products.has('raw_dairy') ? 'raw_milk_farm' : null,
     });
   });
   return out;
@@ -124,6 +126,7 @@ async function loadUsda(kind: 'csa' | 'onfarm'): Promise<{ farms: Farm[]; skippe
       phone: null, website: null, hours_text: null,
       source: 'usda', source_id: `${kind}:${get('listing_id')}`, source_url: null,
       location_approx: false, last_checked: asDate(get('update_time')), priority: kind === 'csa' ? 2 : 1,
+      farm_type: kind === 'csa' ? 'csa' : 'on_farm_market',
     });
   });
   return { farms, skipped };
@@ -176,6 +179,7 @@ function osmToFarm(el: OsmElement, fallbackState: string): Farm | null {
     hours_text: t.opening_hours ?? null,
     source: 'osm', source_id: `${el.type}/${el.id}`, source_url: `https://www.openstreetmap.org/${el.type}/${el.id}`,
     location_approx: false, last_checked: TODAY, priority: 0,
+    farm_type: 'farm_shop',
   };
 }
 
@@ -254,7 +258,7 @@ async function upload(farms: Farm[]) {
     location: `SRID=4326;POINT(${f.lng} ${f.lat})`, products: [...f.products].sort(),
     description: f.description, phone: f.phone, website: f.website, hours_text: f.hours_text,
     source: f.source, source_id: f.source_id, source_url: f.source_url,
-    location_approx: f.location_approx, last_checked: f.last_checked,
+    location_approx: f.location_approx, last_checked: f.last_checked, farm_type: f.farm_type,
   }));
   const BATCH = 200;
   for (let i = 0; i < rows.length; i += BATCH) {

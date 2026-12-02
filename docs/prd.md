@@ -15,6 +15,7 @@
 | V0.2 | 2026-12-01 | NeighborFarm team | Added "Milk" filter; multiple filters require all foods; max radius 250 mi; result limit 150; restricted-state banner confirmed |
 | V0.3 | 2026-12-01 | NeighborFarm team | Raw milk farms also appear under the Milk filter |
 | V0.4 | 2026-12-01 | NeighborFarm team | Hand-entered GetRawMilk farms; approximate-location farms show "Call farm" instead of directions |
+| V0.5 | 2026-12-02 | NeighborFarm team | Farm types (CSA / on-farm market / farm shop / raw milk farm) with colored pins and badges; food emoji; mini map on farm pages; brand header and app icon; raw milk law table for 50 states ("pet food only" treated as banned for people) |
 
 ## 2. Background
 

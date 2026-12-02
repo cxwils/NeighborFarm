@@ -25,10 +25,12 @@ create table if not exists public.farms (
   google_place_id text,                           -- the only thing stored from Google
   last_checked    date,
   location_approx boolean not null default false, -- true = no street address; pin is the town center
+  farm_type       text,                           -- csa | on_farm_market | farm_shop | raw_milk_farm
   unique (source, source_id)
 );
 alter table public.farms add column if not exists source_url text;
 alter table public.farms add column if not exists location_approx boolean not null default false;
+alter table public.farms add column if not exists farm_type text;
 
 create index if not exists farms_location_idx on public.farms using gist (location);
 create index if not exists farms_products_idx on public.farms using gin (products);
@@ -82,7 +84,7 @@ returns table (
   id uuid, name text, address text, city text, state char(2), zip text,
   lat double precision, lng double precision, products text[],
   description text, phone text, website text, hours_text text,
-  source text, source_url text, location_approx boolean,
+  source text, source_url text, location_approx boolean, farm_type text,
   google_place_id text, last_checked date,
   distance_miles double precision, total_count bigint
 )
@@ -101,7 +103,7 @@ as $$
   select h.id, h.name, h.address, h.city, h.state, h.zip,
          st_y(h.location::geometry), st_x(h.location::geometry), h.products,
          h.description, h.phone, h.website, h.hours_text,
-         h.source, h.source_url, h.location_approx,
+         h.source, h.source_url, h.location_approx, h.farm_type,
          h.google_place_id, h.last_checked,
          h.distance_miles, count(*) over ()
   from hits h
@@ -110,7 +112,8 @@ as $$
 $$;
 
 -- Nearest state where raw milk / raw dairy is not banned, and its farms (nearest first).
-create or replace function public.nearest_legal_raw(
+drop function if exists public.nearest_legal_raw(double precision, double precision, text, int);
+create function public.nearest_legal_raw(
   p_lat     double precision,
   p_lng     double precision,
   p_product text,               -- 'raw_milk' or 'raw_dairy'
@@ -119,7 +122,10 @@ create or replace function public.nearest_legal_raw(
 returns table (
   id uuid, name text, address text, city text, state char(2), zip text,
   lat double precision, lng double precision, products text[],
-  google_place_id text, distance_miles double precision
+  description text, phone text, website text, hours_text text,
+  source text, source_url text, location_approx boolean, farm_type text,
+  google_place_id text, last_checked date,
+  distance_miles double precision
 )
 language sql stable
 set search_path = public, extensions
@@ -139,7 +145,10 @@ as $$
   )
   select f.id, f.name, f.address, f.city, f.state, f.zip,
          st_y(f.location::geometry), st_x(f.location::geometry), f.products,
-         f.google_place_id, st_distance(f.location, o.pt) / 1609.344
+         f.description, f.phone, f.website, f.hours_text,
+         f.source, f.source_url, f.location_approx, f.farm_type,
+         f.google_place_id, f.last_checked,
+         st_distance(f.location, o.pt) / 1609.344
   from farms f, origin o
   where f.state = (select state from nearest_state)
     and p_product = any (f.products)
