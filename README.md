@@ -4,8 +4,6 @@
 
 NeighborFarm is a free mobile app that shows local farms within a chosen distance of you, or of any city or ZIP code, and lets you filter by what they sell: raw milk, eggs, beef, vegetables, honey and more. It is built for people who want fresh, minimally processed food, including travelers who want to keep eating that way away from home, and for small farms that want to be found without paying listing fees or commission.
 
-> Built for a school entrepreneurship competition (December 2026). Not a commercial product.
-
 ---
 
 ## Features
