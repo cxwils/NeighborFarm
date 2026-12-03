@@ -35,6 +35,15 @@ Marketplace apps such as Localize handle ordering and payment. NeighborFarm is a
 
 > ⚠️ Raw milk laws change and vary by state. The app shows them for guidance only; always check local regulations.
 
+## Privacy
+
+NeighborFarm collects as little as possible: **no accounts, ads, analytics or tracking.**
+- Your location is **rounded to about half a mile on the phone** and used only to find nearby farms. It is **never saved.**
+- Cities and ZIP codes you type go to OpenStreetMap to find them on the map. We don't save them.
+- "Did you visit?" answers are stored with a **random device ID**, **date only**, are **deleted after 12 months**, and can be erased any time in **Privacy → Reset my visit data**.
+
+Full policy: **[PRIVACY.md](PRIVACY.md)** · Questions: gatorchristian@gmail.com
+
 ## Tech stack
 
 - **App:** React Native + Expo SDK 58 (TypeScript), Expo Router, `react-native-maps`, `expo-location`. Runs in **Expo Go**, with no custom build needed.
@@ -58,10 +67,10 @@ npm install
 
 ### 3. Set up the database
 In Supabase → **SQL Editor**, run these files from `supabase/` **in this order**:
-1. `schema.sql`: tables, search functions and security rules (already includes 002–005)
+1. `schema.sql`: tables, search functions and security rules (already includes 002–006)
 2. `seed_raw_milk_laws.sql`: raw milk rules for all 50 states
 
-Files `002`–`005` are upgrades for databases created before those changes. A fresh setup doesn't need them.
+Files `002`–`006` are upgrades for databases created before those changes. A fresh setup doesn't need them.
 
 ### 4. Add your keys
 Copy `.env.example` to `.env.local` and fill in your Supabase **Project URL** and **publishable** key (Project Settings → API Keys):

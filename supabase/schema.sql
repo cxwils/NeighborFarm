@@ -50,7 +50,7 @@ create table if not exists public.visits (
   farm_id    uuid not null references public.farms(id) on delete cascade,
   device_id  uuid not null,
   response   text not null check (response in ('visited', 'not_yet')),
-  updated_at timestamptz not null default now(),
+  answered_on date not null default current_date,   -- date only (privacy); purged after 12 months
   primary key (farm_id, device_id)
 );
 
@@ -157,6 +157,7 @@ as $$
 $$;
 
 -- Save "I visited" / "Not yet" (one answer per device per farm; a new answer replaces the old).
+-- Only the date is kept, and answers older than 12 months are purged (see PRIVACY.md).
 create or replace function public.record_visit(
   p_farm_id   uuid,
   p_device_id uuid,
@@ -175,10 +176,27 @@ begin
     raise exception 'farm not found';
   end if;
 
-  insert into visits (farm_id, device_id, response, updated_at)
-  values (p_farm_id, p_device_id, p_response, now())
+  insert into visits (farm_id, device_id, response, answered_on)
+  values (p_farm_id, p_device_id, p_response, current_date)
   on conflict (farm_id, device_id)
-  do update set response = excluded.response, updated_at = now();
+  do update set response = excluded.response, answered_on = current_date;
+
+  delete from visits where answered_on < current_date - interval '12 months';
+end;
+$$;
+
+-- Erase every answer from one device ("Reset my visit data" in the app).
+create or replace function public.forget_device(p_device_id uuid)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare n int;
+begin
+  delete from visits where device_id = p_device_id;
+  get diagnostics n = row_count;
+  return n;
 end;
 $$;
 
@@ -194,7 +212,9 @@ $$;
 
 revoke all on function public.record_visit(uuid, uuid, text) from public;
 revoke all on function public.get_visit(uuid, uuid)          from public;
+revoke all on function public.forget_device(uuid)             from public;
 grant execute on function public.search_farms(double precision, double precision, double precision, text[], int) to anon, authenticated;
 grant execute on function public.nearest_legal_raw(double precision, double precision, text, int)               to anon, authenticated;
 grant execute on function public.record_visit(uuid, uuid, text) to anon, authenticated;
 grant execute on function public.get_visit(uuid, uuid)          to anon, authenticated;
+grant execute on function public.forget_device(uuid)             to anon, authenticated;

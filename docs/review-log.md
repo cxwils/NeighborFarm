@@ -79,3 +79,9 @@
 **Done:** a 50-state raw milk law table from FTCLDF + RealMilk (stricter reading when they disagree; "pet food only" = banned for people → 9 banned states incl. NV, FL); farm types on every card, pin and page; food emoji; a mini map on farm pages; a brand header and app icon.
 **Deferred:** Google photos and reviews (billing and server setup is too risky before Thursday). The Expo patch updates and the splash-screen package are blocked by a react / react-dom peer conflict, so the project was left on its last working versions.
 **Verify before demo:** the CA and NV rows in raw_milk_laws.
+
+## 2026-12-02 — Privacy review
+
+**Found:** exact GPS coordinates were sent with every search; visit answers (device ID + farm + exact time) were kept forever; the system location prompt appeared with no in-app explanation; there was no privacy policy (the app stores require one for location apps).
+**Fixed:** coordinates are rounded to 2 decimals (~1 km) on the phone, with a second rounding before any API call; visit answers keep the date only, are purged after 12 months, and can be erased with "Reset my visit data" (`forget_device` + new device ID); a location explanation is shown before the prompt; a Privacy screen in the app, `PRIVACY.md` in the repo, and a privacy section in the README. Contact: gatorchristian@gmail.com (chosen by the owner to be public).
+**Not claimed:** that Supabase or OpenStreetMap keep no logs. The policy says they keep their own short-lived technical logs.

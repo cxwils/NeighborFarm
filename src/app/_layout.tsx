@@ -24,6 +24,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="location" options={{ title: 'Where should we look?', presentation: 'modal' }} />
         <Stack.Screen name="farm/[id]" options={{ title: '' }} />
+        <Stack.Screen name="privacy" options={{ title: 'Privacy' }} />
       </Stack>
     </SearchProvider>
   );

@@ -16,6 +16,7 @@
 | V0.3 | 2026-12-01 | NeighborFarm team | Raw milk farms also appear under the Milk filter |
 | V0.4 | 2026-12-01 | NeighborFarm team | Hand-entered GetRawMilk farms; approximate-location farms show "Call farm" instead of directions |
 | V0.5 | 2026-12-02 | NeighborFarm team | Farm types (CSA / on-farm market / farm shop / raw milk farm) with colored pins and badges; food emoji; mini map on farm pages; brand header and app icon; raw milk law table for 50 states ("pet food only" treated as banned for people) |
+| V0.6 | 2026-12-02 | NeighborFarm team | Privacy: location rounded to ~1 km on device and never stored; explanation shown before the location prompt; visit answers keep only the date, are purged after 12 months and can be erased in-app; Privacy screen and PRIVACY.md |
 
 ## 2. Background
 

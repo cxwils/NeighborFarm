@@ -14,9 +14,20 @@ export async function canAskLocationAgain(): Promise<boolean> {
   return p.status === 'granted' || p.canAskAgain;
 }
 
+/**
+ * Privacy: round to 2 decimal places (~1 km / 0.7 mi) before the location is used anywhere.
+ * A 20-mile farm search doesn't need more precision, so exact GPS never leaves this function.
+ */
+export const roundCoord = (n: number) => Math.round(n * 100) / 100;
+
+export async function hasLocationPermission(): Promise<boolean> {
+  return (await Location.getForegroundPermissionsAsync()).status === 'granted';
+}
+
 export async function getCurrentCenter(): Promise<SearchCenter> {
   const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-  const { latitude: lat, longitude: lng } = pos.coords;
+  const lat = roundCoord(pos.coords.latitude);
+  const lng = roundCoord(pos.coords.longitude);
   let stateCode: string | null = null;
   try {
     const [addr] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
@@ -52,5 +63,5 @@ export async function geocodePlace(input: string): Promise<SearchCenter | null> 
   const stateCode = toStateCode(a['ISO3166-2-lvl4']?.replace('US-', '')) ?? toStateCode(a.state);
   const place = a.city ?? a.town ?? a.village ?? a.hamlet ?? (/^\d{5}$/.test(q) ? q : q.split(',')[0]);
   const label = stateCode && STATES[stateCode] ? `${place}, ${stateCode}` : place;
-  return { lat: Number(hit.lat), lng: Number(hit.lon), label, stateCode, isCurrentLocation: false };
+  return { lat: roundCoord(Number(hit.lat)), lng: roundCoord(Number(hit.lon)), label, stateCode, isCurrentLocation: false };
 }

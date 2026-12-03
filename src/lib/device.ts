@@ -17,3 +17,10 @@ export async function getDeviceId(): Promise<string> {
   try { await AsyncStorage.setItem(KEY, cached); } catch { /* ignore */ }
   return cached;
 }
+
+/** After the server has deleted this device's answers: start fresh with a brand-new random ID. */
+export async function resetDeviceId(): Promise<string> {
+  cached = Crypto.randomUUID();
+  try { await AsyncStorage.setItem(KEY, cached); } catch { /* ignore */ }
+  return cached;
+}

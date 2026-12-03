@@ -64,6 +64,7 @@ export default function LocationScreen() {
         </Pressable>
       </View>
       {error ? <Text style={styles.error} accessibilityLiveRegion="assertive">{error}</Text> : null}
+      <Text style={styles.note}>The place you type is sent to OpenStreetMap to find it on the map. NeighborFarm doesn't save it.</Text>
       {s.canAskAgain ? (
         <Pressable onPress={useMyLocation} style={styles.secondary} accessibilityRole="button" disabled={busy}>
           <Text style={styles.secondaryText}>📍 Use my current location</Text>
@@ -84,6 +85,7 @@ const styles = StyleSheet.create({
   go: { width: MIN_TOUCH + 4, borderRadius: radius.sm, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   goText: { fontSize: 20 },
   error: { color: colors.danger, fontSize: 15 },
+  note: { fontSize: 13, color: colors.textMuted, lineHeight: 18 },
   secondary: { minHeight: MIN_TOUCH, justifyContent: 'center' },
   secondaryText: { color: colors.primary, fontSize: 16, fontWeight: '600' },
 });

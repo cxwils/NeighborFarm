@@ -26,7 +26,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "NeighborFarm uses your location to find farms near you."
+          "locationWhenInUsePermission": "NeighborFarm uses your location only to find farms near you. It is rounded to about half a mile and never saved."
         }
       ]
     ],

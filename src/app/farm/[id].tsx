@@ -180,6 +180,11 @@ export default function FarmPage() {
               </Pressable>
             </View>
             {visitError ? <Text style={styles.error}>{visitError}</Text> : null}
+            <Pressable onPress={() => { setMenuOpen(false); router.push('/privacy'); }} accessibilityRole="link" style={styles.link}>
+              <Text style={styles.privacyNote}>
+                Anonymous: saved with a random ID, not your name. Kept 12 months. <Text style={styles.linkText}>Privacy</Text>
+              </Text>
+            </Pressable>
           </Pressable>
         </Pressable>
       </Modal>
@@ -222,4 +227,5 @@ const styles = StyleSheet.create({
   menuRow: { flexDirection: 'row', gap: space.md },
   flex: { flex: 1 },
   error: { color: colors.danger, fontSize: 15 },
+  privacyNote: { fontSize: 13, color: colors.textMuted, lineHeight: 18 },
 });

@@ -73,6 +73,10 @@ export default function Home() {
         <View style={styles.brandRow} accessibilityRole="header">
           <Text style={styles.brand}>🌾 NeighborFarm</Text>
           <Text style={styles.tagline}>Fresh food from farms near you</Text>
+          <View style={{ flex: 1 }} />
+          <Pressable onPress={() => router.push('/privacy')} accessibilityRole="link" accessibilityLabel="Privacy" hitSlop={12}>
+            <Text style={styles.privacyLink}>Privacy</Text>
+          </Pressable>
         </View>
         <Pressable
           onPress={() => router.push('/location')}
@@ -135,6 +139,23 @@ export default function Home() {
           <View style={styles.center}>
             {s.locationStatus === 'checking' ? (
               <><ActivityIndicator color={colors.primary} size="large" /><Text style={styles.muted}>Finding farms near you…</Text></>
+            ) : s.locationStatus === 'ask' ? (
+              <View style={styles.welcome}>
+                <Text style={styles.welcomeTitle} accessibilityRole="header">Find farms near you</Text>
+                <Text style={styles.welcomeBody}>
+                  📍 We use your location <Text style={styles.bold}>only to find nearby farms</Text>. It's rounded to about
+                  half a mile and <Text style={styles.bold}>never saved</Text>.
+                </Text>
+                <Pressable style={styles.primaryBtn} onPress={() => void s.locateMe()} accessibilityRole="button">
+                  <Text style={styles.primaryBtnText}>Use my location</Text>
+                </Pressable>
+                <Pressable style={styles.textBtn} onPress={() => router.push('/location')} accessibilityRole="button">
+                  <Text style={styles.textBtnText}>Enter a city or ZIP instead</Text>
+                </Pressable>
+                <Pressable style={styles.textBtn} onPress={() => router.push('/privacy')} accessibilityRole="link">
+                  <Text style={styles.privacyLink}>How NeighborFarm handles your data</Text>
+                </Pressable>
+              </View>
             ) : (
               <>
                 <Text style={styles.muted}>Tell us where to look for farms.</Text>
@@ -246,6 +267,12 @@ const styles = StyleSheet.create({
   brandRow: { paddingTop: space.sm, flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   brand: { fontSize: 24, fontWeight: '800', color: colors.primary, letterSpacing: -0.3 },
   tagline: { fontSize: 14, color: colors.textMuted },
+  privacyLink: { fontSize: 14, color: colors.primary, fontWeight: '600', textDecorationLine: 'underline' },
+  welcome: { width: '100%', maxWidth: 420, gap: space.md, alignItems: 'stretch' },
+  welcomeTitle: { fontSize: 24, fontWeight: '800', color: colors.text, textAlign: 'center' },
+  welcomeBody: { fontSize: 16, lineHeight: 23, color: colors.text, textAlign: 'center' },
+  textBtn: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+  textBtnText: { fontSize: 16, color: colors.primary, fontWeight: '600' },
   near: { minHeight: MIN_TOUCH, justifyContent: 'center' },
   nearText: { fontSize: 17, color: colors.text },
   bold: { fontWeight: '700' },

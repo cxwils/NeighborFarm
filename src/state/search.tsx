@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { MAX_RADIUS, getRawMilkLaw, nearestLegalRaw, searchFarms } from '@/lib/api';
-import { canAskLocationAgain, getCurrentCenter, requestLocationPermission } from '@/lib/location';
+import { canAskLocationAgain, getCurrentCenter, hasLocationPermission, requestLocationPermission } from '@/lib/location';
 import type { Farm, Product, SearchCenter } from '@/lib/types';
 
 export const DEFAULT_RADIUS = 20;
@@ -11,7 +11,8 @@ export type Mode = { kind: 'normal' } | { kind: 'nearestLegal'; state: string; p
 export type RawNotice =
   | { kind: 'banned'; state: string; product: RawProduct; nearestState: string | null; nearestMiles: number | null }
   | { kind: 'restricted'; state: string; product: RawProduct; detail: string | null };
-export type LocationStatus = 'checking' | 'granted' | 'denied';
+// 'ask' = not granted yet: the home screen explains why before the system prompt appears.
+export type LocationStatus = 'checking' | 'ask' | 'granted' | 'denied';
 
 interface SearchState {
   locationStatus: LocationStatus;
@@ -67,7 +68,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const seen = useRef(new Map<string, Farm>());
   const requestId = useRef(0);
 
-  // ── Launch: ask for location (PRD S1); fall back to city/ZIP (S5) ──
+  // ── Location (PRD S1); fall back to city/ZIP (S5) ──
   const locateMe = useCallback(async () => {
     setLocationStatus('checking');
     try {
@@ -87,7 +88,13 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  useEffect(() => { void locateMe(); }, [locateMe]);
+  // On launch, only use location if it was already allowed. Otherwise wait for the user to tap
+  // "Use my location" after reading why (privacy: no unexplained permission prompt).
+  useEffect(() => {
+    hasLocationPermission()
+      .then((granted) => { if (granted) void locateMe(); else setLocationStatus('ask'); })
+      .catch(() => setLocationStatus('ask'));
+  }, [locateMe]);
 
   // ── Search whenever the inputs change ──
   useEffect(() => {
