@@ -120,12 +120,6 @@ data/               Hand-entered farms (raw downloads are git-ignored)
 docs/               Problem Framing, SRD, PRD and review log
 ```
 
-## Roadmap (after the competition)
-- Farm photos and reviews (Google Places)
-- Farms can claim and edit their own listing
-- Wider raw milk coverage (with GetRawMilk's permission)
-- App Store / Google Play release
-
 ## Documents
 - [Problem Framing](docs/problem-framing.md): why this matters
 - [SRD](docs/srd.md): solution, scope, metrics and risks
